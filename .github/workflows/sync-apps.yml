@@ -9,14 +9,6 @@ on:
         description: 'DiskLens 上游 tag（留空表示最新 Release）'
         required: false
         type: string
-      quark_tag:
-        description: 'fnOS-quark 上游 tag（留空表示最新 Release）'
-        required: false
-        type: string
-      fnmedia_tag:
-        description: 'fnmedia-ext 上游 tag（留空表示最新 Release）'
-        required: false
-        type: string
       douyin_tag:
         description: 'DouyinDL 上游 tag（留空表示最新 Release）'
         required: false
@@ -67,28 +59,6 @@ jobs:
             node scripts/sync-disklens.mjs --tag "$INPUT_TAG"
           else
             node scripts/sync-disklens.mjs
-          fi
-
-      - name: Sync fnOS-quark metadata
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          INPUT_TAG: ${{ inputs.quark_tag }}
-        run: |
-          if [ -n "$INPUT_TAG" ]; then
-            node scripts/sync-fnos-quark.mjs --tag "$INPUT_TAG"
-          else
-            node scripts/sync-fnos-quark.mjs
-          fi
-
-      - name: Sync fnmedia-ext metadata
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          INPUT_TAG: ${{ inputs.fnmedia_tag }}
-        run: |
-          if [ -n "$INPUT_TAG" ]; then
-            node scripts/sync-fnmedia-ext.mjs --tag "$INPUT_TAG"
-          else
-            node scripts/sync-fnmedia-ext.mjs
           fi
 
       - name: Sync DouyinDL metadata

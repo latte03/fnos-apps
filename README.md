@@ -16,19 +16,13 @@
 | 应用 | appname | 架构 | 版本 | 上游 |
 | --- | --- | --- | --- | --- |
 | 磁盘瞭望 DiskLens | `DiskLens` | x86 / arm | 0.3.3 | [JoySec123/DiskLens](https://github.com/JoySec123/DiskLens) |
-| 飞牛夸克下载器 | `fnos-quark` | x86 / arm | 0.7.12 | [ElyDemiurge/fnOS-quark](https://github.com/ElyDemiurge/fnOS-quark) |
-| 飞牛影视在线扩展 | `fnmedia-ext` | all | 0.2.0 | [yujian0815/fnmedia-ext](https://github.com/yujian0815/fnmedia-ext) |
 | 抖音下载 | `DouyinDL` | all | 1.0.5 | [Zyc009234/fnos-douyin-dl](https://github.com/Zyc009234/fnos-douyin-dl) |
 | RustFS | `rustfs-fnos` | all | 1.0.4-2 | [a10463981/rustfs-fnos](https://github.com/a10463981/rustfs-fnos) |
 | NAS 管家 | `deskicons` | x86 / arm | 0.3.6 | [kaf931/fnos-manager](https://github.com/kaf931/fnos-manager) |
 | QAS 控制台（夸克自动转存） | `qas` | x86 | 0.3.7 | [latte03/quark-auto-save](https://github.com/latte03/quark-auto-save) |
 | Cloudflare Tunnel | `cloudflare-tunnel` | x86 | 2026.10.7-11 | [latte03/cloudflare-tunnel](https://github.com/latte03/cloudflare-tunnel) |
 
-八个应用的安装包都直接引用上游 GitHub Release，并用 `sha256` 与 `size` 锁定；本仓库只保存清单、图标和说明。上游发布新版本后，定时工作流会更新清单。
-
-`fnmedia-ext` 是 MIT、纯 Python 的 `all` 架构应用，本源默认使用完整版（含 TVBox 运行时）；0.8 MB 的公开精简版在应用详情页给出直达链接。
-
-`fnOS-quark` 使用专有许可，明确禁止复制、镜像或再发布软件本体，因此本仓库不复制它的 FPK、官方图标或截图：安装包只引用官方 Release，预览图直接链接上游，应用图标使用本源自制的通用云下载占位图。
+六个应用的安装包都直接引用上游 GitHub Release，并用 `sha256` 与 `size` 锁定；本仓库只保存清单、图标和说明。上游发布新版本后，定时工作流会更新清单。
 
 `DouyinDL` 未提供开源许可证，默认保留所有权利；本源同样不复制它的图标或素材，图标使用自制的通用视频下载占位图。它依赖 `nodejs_v22`，分享链接下载还需要 NAS 安装 Chromium，服务端口为 8866。
 
@@ -148,12 +142,6 @@
 │  ├─ DiskLens/
 │  │  ├─ icon.png              # 256 × 256 PNG 图标
 │  │  └─ README.md             # 详情页说明
-│  ├─ fnos-quark/
-│  │  ├─ icon.png              # 本源自制的通用占位图标
-│  │  └─ README.md             # 详情页说明
-│  ├─ fnmedia-ext/
-│  │  ├─ icon.png              # 上游 MIT 图标
-│  │  └─ README.md             # 详情页说明
 │  ├─ DouyinDL/
 │  │  ├─ icon.png              # 本源自制的通用占位图标
 │  │  └─ README.md             # 详情页说明
@@ -172,8 +160,6 @@
 ├─ scripts/
 │  ├─ lib/upstream.mjs         # 各同步脚本共用的上游 pin 自愈逻辑
 │  ├─ sync-disklens.mjs        # 跟随 DiskLens Release 更新清单
-│  ├─ sync-fnos-quark.mjs      # 跟随 fnOS-quark Release 更新清单
-│  ├─ sync-fnmedia-ext.mjs     # 跟随 fnmedia-ext Release 更新清单
 │  ├─ sync-douyin-dl.mjs       # 跟随 DouyinDL Release 更新清单
 │  ├─ sync-rustfs.mjs          # 跟随 RustFS Release 更新清单
 │  ├─ sync-fnos-manager.mjs    # 跟随 NAS 管家 Release 更新清单
@@ -181,35 +167,25 @@
 │  ├─ sync-cloudflare-tunnel.mjs # 跟随 Cloudflare Tunnel Release 更新清单
 │  └─ validate.mjs             # 按 V2 规则校验
 └─ .github/workflows/
-   ├─ sync-apps.yml            # 每日检查八个上游的新版本
+   ├─ sync-apps.yml            # 每日检查六个上游的新版本
    └─ validate.yml             # push / PR 时校验清单
 ```
 
 ## 自动同步
 
-八个同步脚本分别跟随各自的上游 Release：
+六个同步脚本分别跟随各自的上游 Release：
 
 - `sync-disklens.mjs` 找到 `DiskLens-<version>-amd64.fpk` 与 `-arm64.fpk`，读取仓库内 `fnos/manifest` 核对 `appname`、版本、名称、简介和 changelog。
-- `sync-fnos-quark.mjs` 找到 `fnos-quark-<version>-x86_64.fpk` 与 `-arm64.fpk`。上游只发布 FPK，脚本会下载 x86_64 包，从包内 `manifest` 读取 `appname`、`application_version`、`display_name`、`desc`、`service_port`、`os_min_version`，并从 `config/privilege` 读取 `run_as`。
-- `sync-fnmedia-ext.mjs` 默认找到完整版 `fnmedia-ext-<version>-full.fpk`；加 `--slim` 可切到公开精简版 `fnmedia-ext-<version>.fpk`。它从包内 `manifest` 读取 `appname`、`version`、`platform`、`display_name`、`desc`、`os_min_version`，并从 `config/privilege` 读取 `run_as`。
 - `sync-douyin-dl.mjs` 读取固定文件名 `DouyinDL.fpk`，从包内 `manifest` 读取 `appname`、`version`、`display_name`、`desc`、`service_port`、`os_min_version`、`changelog`，并从 `config/privilege` 读取 `run_as`。
 - `sync-rustfs.mjs` 找到 `rustfs-fnos-<version>-all.fpk`，从包内 `manifest` 读取 `appname`、`version`、`platform`、`display_name`、`desc`、`service_port`、`os_min_version`，从 `config/privilege` 读取 `run_as`，从 `config/resource` 判断是否为 Docker 应用；changelog 优先取 Release 正文。
 - `sync-fnos-manager.mjs` 找到 `NAS.-<version>-x86_64.fpk` 与 `-arm64.fpk`（上游 tag 不带 `v` 前缀）。上游同样只发布 FPK，脚本会下载 x86_64 包，从包内 `manifest` 读取 `appname`、`version`、`display_name`、`desc`、`platform`、`os_min_version`，并从 `config/privilege` 读取 `run_as`；预览图按同步到的 tag 指向上游 `docs/images/readme/` 的截图。
 - `sync-qas.mjs` 找到 `qas_<version>_x86.fpk`，从包内 `manifest` 读取 `appname`、`version`、`platform`、`display_name`、`desc`、`service_port`、`os_min_version`、`changelog`，并从 `config/privilege` 读取 `run_as`。
 - `sync-cloudflare-tunnel.mjs` 找到 `cloudflare-tunnel-<version>-x86.fpk`，从包内 `manifest` 读取 `appname`、`version`、`platform`、`display_name`、`desc`、`service_port`、`os_min_version`、`changelog`，并从 `config/privilege` 读取 `run_as`。
 
-八者都会读取 GitHub 提供的 `sha256` 摘要（缺失时下载文件自行计算），把新版本写入 `fnpack.json`，保留已有版本并按发布时间倒序排列。历史版本的校验值也会自动核对：上游在原 tag 重传资产时刷新 `size`/`sha256`，上游删除的版本则从清单移除，这段逻辑在 `scripts/lib/upstream.mjs` 里由各脚本共用。
+六者都会读取 GitHub 提供的 `sha256` 摘要（缺失时下载文件自行计算），把新版本写入 `fnpack.json`，保留已有版本并按发布时间倒序排列。历史版本的校验值也会自动核对：上游在原 tag 重传资产时刷新 `size`/`sha256`，上游删除的版本则从清单移除，这段逻辑在 `scripts/lib/upstream.mjs` 里由各脚本共用。
 
 ```sh
 node scripts/sync-disklens.mjs
-node scripts/sync-fnos-quark.mjs
-node scripts/sync-fnmedia-ext.mjs
-node scripts/sync-fnmedia-ext.mjs --slim
-node scripts/sync-fnmedia-ext.mjs --dry-run
-node scripts/sync-fnmedia-ext.mjs --tag v0.2.0
-node scripts/sync-fnmedia-ext.mjs --fpk /path/to/fnmedia-ext-0.2.0-full.fpk
-node scripts/sync-fnmedia-ext.mjs --proxy https://gh-proxy.com/
-node scripts/sync-fnmedia-ext.mjs --force
 node scripts/sync-douyin-dl.mjs
 node scripts/sync-douyin-dl.mjs --dry-run
 node scripts/sync-douyin-dl.mjs --tag v1.0.5
@@ -242,7 +218,7 @@ node scripts/sync-cloudflare-tunnel.mjs --proxy https://gh-proxy.com/
 node scripts/sync-cloudflare-tunnel.mjs --force
 ```
 
-已存在的版本在下载地址不变（即上游原地重传）时会自动刷新校验值；下载地址变化时默认报错退出，需要 `--force` 才会覆盖。GitHub Actions 每天 03:17 UTC 运行一次，也可以在 Actions 页面手动触发，并可用 `disklens_tag` / `quark_tag` / `fnmedia_tag` / `douyin_tag` / `rustfs_tag` / `manager_tag` / `qas_tag` / `cloudflare_tunnel_tag` 指定上游版本；工作流会在提交前用 GitHub Release API 的 `digest` 字段核对全部安装包的 `sha256` 与 `size`（非 GitHub 地址或 API 未提供 digest 时回退为下载核对）。GitHub 可能在仓库连续 60 天无活动后暂停定时工作流，届时在 Actions 页面手动运行 `Sync app sources` 即可。
+已存在的版本在下载地址不变（即上游原地重传）时会自动刷新校验值；下载地址变化时默认报错退出，需要 `--force` 才会覆盖。GitHub Actions 每天 03:17 UTC 运行一次，也可以在 Actions 页面手动触发，并可用 `disklens_tag` / `douyin_tag` / `rustfs_tag` / `manager_tag` / `qas_tag` / `cloudflare_tunnel_tag` 指定上游版本；工作流会在提交前用 GitHub Release API 的 `digest` 字段核对全部安装包的 `sha256` 与 `size`（非 GitHub 地址或 API 未提供 digest 时回退为下载核对）。GitHub 可能在仓库连续 60 天无活动后暂停定时工作流，届时在 Actions 页面手动运行 `Sync app sources` 即可。
 
 ## 新增应用
 
@@ -264,9 +240,9 @@ git diff --check
 
 ## 说明
 
-- 本仓库只提供索引与元数据。应用版权归各自上游所有；DiskLens 与 fnmedia-ext 以 MIT 许可证发布，RustFS 及其社区应用包与 cloudflare-tunnel 以 Apache-2.0 发布，qas 以 AGPL-3.0 发布，fnOS-quark 为专有软件，DouyinDL 与 deskicons 未提供 LICENSE、默认保留所有权利。
-- 安装包引用上游 Release 地址。上游在原 tag 重传资产时，同步脚本会自动刷新 `size`/`sha256`；上游删除某个版本时，该版本会从清单移除，保证清单里的下载地址始终可用。镜像前请先确认上游许可证是否允许（DiskLens、fnmedia-ext、RustFS、qas、cloudflare-tunnel 可以；fnOS-quark、DouyinDL、deskicons 需要先联系作者）。
-- fnmedia-ext 依赖官方「影视」（`trim.media`）保持安装并启用；DouyinDL 与 deskicons 依赖 `nodejs_v22`（FPK manifest 已声明），DouyinDL 的分享链接下载还需要 NAS 安装 Chromium；RustFS 依赖 Docker 与容器镜像仓库访问。这些依赖由 fnOS 或用户环境处理，FnDepot 只负责下载安装包。
+- 本仓库只提供索引与元数据。应用版权归各自上游所有；DiskLens 以 MIT 许可证发布，RustFS 及其社区应用包与 cloudflare-tunnel 以 Apache-2.0 发布，qas 以 AGPL-3.0 发布，DouyinDL 与 deskicons 未提供 LICENSE、默认保留所有权利。
+- 安装包引用上游 Release 地址。上游在原 tag 重传资产时，同步脚本会自动刷新 `size`/`sha256`；上游删除某个版本时，该版本会从清单移除，保证清单里的下载地址始终可用。镜像前请先确认上游许可证是否允许（DiskLens、RustFS、qas、cloudflare-tunnel 可以；DouyinDL、deskicons 需要先联系作者）。
+- DouyinDL 与 deskicons 依赖 `nodejs_v22`（FPK manifest 已声明），DouyinDL 的分享链接下载还需要 NAS 安装 Chromium；RustFS 依赖 Docker 与容器镜像仓库访问。这些依赖由 fnOS 或用户环境处理，FnDepot 只负责下载安装包。
 - deskicons 在 FPK 中声明以 `root` 运行，用于容器、计划任务、SSH 和存储文件等系统级操作。
-- fnOS-quark 和 DouyinDL 的预览图直接链接上游（如有），应用图标是本源自制的通用占位图，不是上游官方素材；RustFS、deskicons、qas 与 cloudflare-tunnel 的图标取自各自上游安装包（deskicons 与安装在 NAS 上的图标一致）。
+- DouyinDL 的预览图直接链接上游（如有），应用图标是本源自制的通用占位图，不是上游官方素材；RustFS、deskicons、qas 与 cloudflare-tunnel 的图标取自各自上游安装包（deskicons 与安装在 NAS 上的图标一致）。
 - 源名称、简介与字段规则可能随 FnDepot 更新；升级客户端后建议重新检查上游 README。
