@@ -29,6 +29,10 @@ on:
         description: 'Cloudflare Tunnel 上游 tag（留空表示最新 Release）'
         required: false
         type: string
+      font_service_tag:
+        description: '飞牛字体服务上游 tag（留空表示最新 Release）'
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -114,6 +118,17 @@ jobs:
             node scripts/sync-cloudflare-tunnel.mjs --tag "$INPUT_TAG"
           else
             node scripts/sync-cloudflare-tunnel.mjs
+          fi
+
+      - name: Sync font-service metadata
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.font_service_tag }}
+        run: |
+          if [ -n "$INPUT_TAG" ]; then
+            node scripts/sync-font-service.mjs --tag "$INPUT_TAG"
+          else
+            node scripts/sync-font-service.mjs
           fi
 
       - name: Validate source and downloads

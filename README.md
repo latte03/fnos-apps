@@ -21,8 +21,9 @@
 | NAS 管家 | `deskicons` | x86 / arm | 0.4.7 | [kaf931/fnos-manager](https://github.com/kaf931/fnos-manager) |
 | QAS 控制台（夸克自动转存） | `qas` | x86 | 0.3.8 | [latte03/quark-auto-save](https://github.com/latte03/quark-auto-save) |
 | Cloudflare Tunnel | `cloudflare-tunnel` | x86 | 2026.10.7-11 | [latte03/cloudflare-tunnel](https://github.com/latte03/cloudflare-tunnel) |
+| 飞牛字体服务 | `font-service` | x86 | 0.5.2 | [latte03/font-service](https://github.com/latte03/font-service) |
 
-六个应用的安装包都直接引用上游 GitHub Release，并用 `sha256` 与 `size` 锁定；本仓库只保存清单、图标和说明。上游发布新版本后，定时工作流会更新清单和 README 里的版本号。
+七个应用的安装包都直接引用上游 GitHub Release，并用 `sha256` 与 `size` 锁定；本仓库只保存清单、图标和说明。上游发布新版本后，定时工作流会更新清单和 README 里的版本号。
 
 `DouyinDL` 未提供开源许可证，默认保留所有权利；本源同样不复制它的图标或素材，图标使用自制的通用视频下载占位图。它依赖 `nodejs_v22`，分享链接下载还需要 NAS 安装 Chromium，服务端口为 8866。
 
@@ -33,6 +34,8 @@
 `qas`（QAS 控制台）以 AGPL-3.0 发布，是源作者自己的项目；本仓库直接使用其安装包内图标。它是原生 Go 应用（不是 Docker 应用），仅发布 x86 安装包，服务端口为 8710。
 
 `cloudflare-tunnel`（Cloudflare Tunnel）以 Apache-2.0 发布，是源作者自己的项目；本仓库直接使用其安装包内图标。它是原生 Go 应用（不是 Docker 应用），内置 `cloudflared` 并通过 Cloudflare API 管理隧道与 Ingress 路由，仅发布 x86 安装包，服务端口为 18960。
+
+`font-service`（飞牛字体服务）以 Apache-2.0 发布，是源作者自己的项目；本仓库直接使用其安装包内图标。它是原生 Python 应用（不是 Docker 应用），提供 React 管理界面、字体上传与预览、压缩包导入、SHA-256 全局去重，以及 CSS/文件/目录挂载三种接入方式。依赖 `python312`，安装时需要访问 Python 包镜像，服务端口为 9480。
 
 ## 源格式速查（V2）
 
@@ -157,6 +160,9 @@
 │  └─ cloudflare-tunnel/
 │     ├─ icon.png              # 上游安装包内图标（Apache-2.0）
 │     └─ README.md             # 详情页说明
+│  └─ font-service/
+│     ├─ icon.png              # 上游安装包内图标（Apache-2.0）
+│     └─ README.md             # 详情页说明
 ├─ scripts/
 │  ├─ lib/upstream.mjs         # 各同步脚本共用的上游 pin 自愈逻辑
 │  ├─ sync-disklens.mjs        # 跟随 DiskLens Release 更新清单
@@ -165,16 +171,17 @@
 │  ├─ sync-fnos-manager.mjs    # 跟随 NAS 管家 Release 更新清单
 │  ├─ sync-qas.mjs             # 跟随 QAS 控制台 Release 更新清单
 │  ├─ sync-cloudflare-tunnel.mjs # 跟随 Cloudflare Tunnel Release 更新清单
+│  ├─ sync-font-service.mjs    # 跟随飞牛字体服务 Release 更新清单
 │  ├─ sync-readme.mjs          # 按清单最新版本更新 README 里的版本号
 │  └─ validate.mjs             # 按 V2 规则校验
 └─ .github/workflows/
-   ├─ sync-apps.yml            # 每日检查六个上游的新版本
+   ├─ sync-apps.yml            # 每日检查七个上游的新版本
    └─ validate.yml             # push / PR 时校验清单
 ```
 
 ## 自动同步
 
-六个同步脚本分别跟随各自的上游 Release：
+七个同步脚本分别跟随各自的上游 Release：
 
 - `sync-disklens.mjs` 找到 `DiskLens-<version>-amd64.fpk` 与 `-arm64.fpk`，读取仓库内 `fnos/manifest` 核对 `appname`、版本、名称、简介和 changelog。
 - `sync-douyin-dl.mjs` 读取固定文件名 `DouyinDL.fpk`，从包内 `manifest` 读取 `appname`、`version`、`display_name`、`desc`、`service_port`、`os_min_version`、`changelog`，并从 `config/privilege` 读取 `run_as`。
@@ -182,8 +189,9 @@
 - `sync-fnos-manager.mjs` 找到 `NAS.-<version>-x86_64.fpk` 与 `-arm64.fpk`（上游 tag 不带 `v` 前缀）。上游同样只发布 FPK，脚本会下载 x86_64 包，从包内 `manifest` 读取 `appname`、`version`、`display_name`、`desc`、`platform`、`os_min_version`，并从 `config/privilege` 读取 `run_as`；预览图按同步到的 tag 指向上游 `docs/images/readme/` 的截图。
 - `sync-qas.mjs` 找到 `qas_<version>_x86.fpk`，从包内 `manifest` 读取 `appname`、`version`、`platform`、`display_name`、`desc`、`service_port`、`os_min_version`、`changelog`，并从 `config/privilege` 读取 `run_as`。
 - `sync-cloudflare-tunnel.mjs` 找到 `cloudflare-tunnel-<version>-x86.fpk`，从包内 `manifest` 读取 `appname`、`version`、`platform`、`display_name`、`desc`、`service_port`、`os_min_version`、`changelog`，并从 `config/privilege` 读取 `run_as`。
+- `sync-font-service.mjs` 找到 `font-service-<version>-x86.fpk`，从包内 `manifest` 读取 `appname`、`version`、`platform`、`display_name`、`desc`、`service_port`、`os_min_version`、`changelog`，并从 `config/privilege` 读取 `run_as`。
 
-六者都会读取 GitHub 提供的 `sha256` 摘要（缺失时下载文件自行计算），把新版本写入 `fnpack.json`，保留已有版本并按发布时间倒序排列。历史版本的校验值也会自动核对：上游在原 tag 重传资产时刷新 `size`/`sha256`，上游删除的版本则从清单移除，这段逻辑在 `scripts/lib/upstream.mjs` 里由各脚本共用。同步完成后，`scripts/sync-readme.mjs` 会把根目录 README「收录应用」表格的版本列、各应用详情页的「当前版本」行和发布说明链接更新为清单里的最新版本；指向特定版本文档（`/blob/<tag>/…`、`/tree/<tag>/…`）的链接不自动改。手动运行 `node scripts/sync-readme.mjs --dry-run` 可预览改动。
+七者都会读取 GitHub 提供的 `sha256` 摘要（缺失时下载文件自行计算；font-service 要求 API 必须提供 digest），把新版本写入 `fnpack.json`，保留已有版本并按发布时间倒序排列。历史版本的校验值也会自动核对：上游在原 tag 重传资产时刷新 `size`/`sha256`，上游删除的版本则从清单移除，这段逻辑在 `scripts/lib/upstream.mjs` 里由各脚本共用。同步完成后，`scripts/sync-readme.mjs` 会把根目录 README「收录应用」表格的版本列、各应用详情页的「当前版本」行和发布说明链接更新为清单里的最新版本；指向特定版本文档（`/blob/<tag>/…`、`/tree/<tag>/…`）的链接不自动改。手动运行 `node scripts/sync-readme.mjs --dry-run` 可预览改动。
 
 ```sh
 node scripts/sync-disklens.mjs
@@ -217,9 +225,15 @@ node scripts/sync-cloudflare-tunnel.mjs --tag v2026.10.7-11
 node scripts/sync-cloudflare-tunnel.mjs --fpk /path/to/cloudflare-tunnel-2026.10.7-11-x86.fpk
 node scripts/sync-cloudflare-tunnel.mjs --proxy https://gh-proxy.com/
 node scripts/sync-cloudflare-tunnel.mjs --force
+node scripts/sync-font-service.mjs
+node scripts/sync-font-service.mjs --dry-run
+node scripts/sync-font-service.mjs --tag v0.5.2
+node scripts/sync-font-service.mjs --fpk /path/to/font-service-0.5.2-x86.fpk
+node scripts/sync-font-service.mjs --proxy https://gh-proxy.com/
+node scripts/sync-font-service.mjs --force
 ```
 
-已存在的版本在下载地址不变（即上游原地重传）时会自动刷新校验值；下载地址变化时默认报错退出，需要 `--force` 才会覆盖。GitHub Actions 每天 03:17 UTC 运行一次，也可以在 Actions 页面手动触发，并可用 `disklens_tag` / `douyin_tag` / `rustfs_tag` / `manager_tag` / `qas_tag` / `cloudflare_tunnel_tag` 指定上游版本；工作流会在提交前用 GitHub Release API 的 `digest` 字段核对全部安装包的 `sha256` 与 `size`（非 GitHub 地址或 API 未提供 digest 时回退为下载核对）。GitHub 可能在仓库连续 60 天无活动后暂停定时工作流，届时在 Actions 页面手动运行 `Sync app sources` 即可。
+已存在的版本在下载地址不变（即上游原地重传）时会自动刷新校验值；下载地址变化时默认报错退出，需要 `--force` 才会覆盖。GitHub Actions 每天 03:17 UTC 运行一次，也可以在 Actions 页面手动触发，并可用 `disklens_tag` / `douyin_tag` / `rustfs_tag` / `manager_tag` / `qas_tag` / `cloudflare_tunnel_tag` / `font_service_tag` 指定上游版本；工作流会在提交前用 GitHub Release API 的 `digest` 字段核对全部安装包的 `sha256` 与 `size`（非 GitHub 地址或 API 未提供 digest 时回退为下载核对）。GitHub 可能在仓库连续 60 天无活动后暂停定时工作流，届时在 Actions 页面手动运行 `Sync app sources` 即可。
 
 ## 新增应用
 
@@ -241,9 +255,9 @@ git diff --check
 
 ## 说明
 
-- 本仓库只提供索引与元数据。应用版权归各自上游所有；DiskLens 以 MIT 许可证发布，RustFS 及其社区应用包与 cloudflare-tunnel 以 Apache-2.0 发布，qas 以 AGPL-3.0 发布，DouyinDL 与 deskicons 未提供 LICENSE、默认保留所有权利。
-- 安装包引用上游 Release 地址。上游在原 tag 重传资产时，同步脚本会自动刷新 `size`/`sha256`；上游删除某个版本时，该版本会从清单移除，保证清单里的下载地址始终可用。镜像前请先确认上游许可证是否允许（DiskLens、RustFS、qas、cloudflare-tunnel 可以；DouyinDL、deskicons 需要先联系作者）。
-- DouyinDL 与 deskicons 依赖 `nodejs_v22`（FPK manifest 已声明），DouyinDL 的分享链接下载还需要 NAS 安装 Chromium；RustFS 依赖 Docker 与容器镜像仓库访问。这些依赖由 fnOS 或用户环境处理，FnDepot 只负责下载安装包。
+- 本仓库只提供索引与元数据。应用版权归各自上游所有；DiskLens 以 MIT 许可证发布，RustFS 及其社区应用包、cloudflare-tunnel 与 font-service 以 Apache-2.0 发布，qas 以 AGPL-3.0 发布，DouyinDL 与 deskicons 未提供 LICENSE、默认保留所有权利。
+- 安装包引用上游 Release 地址。上游在原 tag 重传资产时，同步脚本会自动刷新 `size`/`sha256`；上游删除某个版本时，该版本会从清单移除，保证清单里的下载地址始终可用。镜像前请先确认上游许可证是否允许（DiskLens、RustFS、qas、cloudflare-tunnel、font-service 可以；DouyinDL、deskicons 需要先联系作者）。
+- DouyinDL 与 deskicons 依赖 `nodejs_v22`（FPK manifest 已声明），DouyinDL 的分享链接下载还需要 NAS 安装 Chromium；RustFS 依赖 Docker 与容器镜像仓库访问；font-service 依赖 `python312`，安装时需要访问 Python 包镜像。这些依赖由 fnOS 或用户环境处理，FnDepot 只负责下载安装包。
 - deskicons 在 FPK 中声明以 `root` 运行，用于容器、计划任务、SSH 和存储文件等系统级操作。
-- DouyinDL 的预览图直接链接上游（如有），应用图标是本源自制的通用占位图，不是上游官方素材；RustFS、deskicons、qas 与 cloudflare-tunnel 的图标取自各自上游安装包（deskicons 与安装在 NAS 上的图标一致）。
+- DouyinDL 的预览图直接链接上游（如有），应用图标是本源自制的通用占位图，不是上游官方素材；RustFS、deskicons、qas、cloudflare-tunnel 与 font-service 的图标取自各自上游安装包（deskicons 与安装在 NAS 上的图标一致）。
 - 源名称、简介与字段规则可能随 FnDepot 更新；升级客户端后建议重新检查上游 README。
