@@ -2,7 +2,7 @@
 
 > 上游项目：[rustfs/rustfs](https://github.com/rustfs/rustfs)（本应用来自社区打包仓库：[a10463981/rustfs-fnos](https://github.com/a10463981/rustfs-fnos)）
 >
-> 当前版本：`1.0.4-2`
+> 当前版本：`1.0.4-4`
 >
 > 许可证：Apache-2.0
 
@@ -41,7 +41,7 @@ RustFS 是兼容 Amazon S3 的对象存储。本应用把 RustFS 做成飞牛应
 ## 上游资料
 
 - [打包仓库](https://github.com/a10463981/rustfs-fnos)
-- [1.0.4-2 发布说明](https://github.com/a10463981/rustfs-fnos/releases/tag/v1.0.4-2)
+- [1.0.4-4 发布说明](https://github.com/a10463981/rustfs-fnos/releases/tag/v1.0.4-4)
 - [安装与 ARM 自测清单](https://github.com/a10463981/rustfs-fnos/blob/v1.0.4-2/docs/install-fnos.md)
 - [常见问题](https://github.com/a10463981/rustfs-fnos/blob/v1.0.4-2/docs/faq.md)
 - [问题反馈](https://github.com/a10463981/rustfs-fnos/issues)

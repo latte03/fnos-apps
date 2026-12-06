@@ -2,7 +2,7 @@
 
 > 上游项目：[latte03/quark-auto-save](https://github.com/latte03/quark-auto-save)
 >
-> 当前版本：`0.3.7`
+> 当前版本：`0.3.8`
 >
 > 许可证：AGPL-3.0
 
@@ -41,7 +41,7 @@ QAS 是自托管的夸克网盘自动转存控制台：Go 服务端 + React 控�
 ## 上游资料
 
 - [项目主页与源码](https://github.com/latte03/quark-auto-save)
-- [0.3.7 发布说明](https://github.com/latte03/quark-auto-save/releases/tag/v0.3.7)
+- [0.3.8 发布说明](https://github.com/latte03/quark-auto-save/releases/tag/v0.3.8)
 - [产品简报](https://github.com/latte03/quark-auto-save/blob/v0.3.7/docs/archive/PRODUCT.md)
 - [问题反馈](https://github.com/latte03/quark-auto-save/issues)
 

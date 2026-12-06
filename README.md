@@ -16,13 +16,13 @@
 | 应用 | appname | 架构 | 版本 | 上游 |
 | --- | --- | --- | --- | --- |
 | 磁盘瞭望 DiskLens | `DiskLens` | x86 / arm | 0.3.3 | [JoySec123/DiskLens](https://github.com/JoySec123/DiskLens) |
-| 抖音下载 | `DouyinDL` | all | 1.0.5 | [Zyc009234/fnos-douyin-dl](https://github.com/Zyc009234/fnos-douyin-dl) |
-| RustFS | `rustfs-fnos` | all | 1.0.4-2 | [a10463981/rustfs-fnos](https://github.com/a10463981/rustfs-fnos) |
-| NAS 管家 | `deskicons` | x86 / arm | 0.3.6 | [kaf931/fnos-manager](https://github.com/kaf931/fnos-manager) |
-| QAS 控制台（夸克自动转存） | `qas` | x86 | 0.3.7 | [latte03/quark-auto-save](https://github.com/latte03/quark-auto-save) |
+| 抖音下载 | `DouyinDL` | all | 1.1.2 | [Zyc009234/fnos-douyin-dl](https://github.com/Zyc009234/fnos-douyin-dl) |
+| RustFS | `rustfs-fnos` | all | 1.0.4-4 | [a10463981/rustfs-fnos](https://github.com/a10463981/rustfs-fnos) |
+| NAS 管家 | `deskicons` | x86 / arm | 0.4.7 | [kaf931/fnos-manager](https://github.com/kaf931/fnos-manager) |
+| QAS 控制台（夸克自动转存） | `qas` | x86 | 0.3.8 | [latte03/quark-auto-save](https://github.com/latte03/quark-auto-save) |
 | Cloudflare Tunnel | `cloudflare-tunnel` | x86 | 2026.10.7-11 | [latte03/cloudflare-tunnel](https://github.com/latte03/cloudflare-tunnel) |
 
-六个应用的安装包都直接引用上游 GitHub Release，并用 `sha256` 与 `size` 锁定；本仓库只保存清单、图标和说明。上游发布新版本后，定时工作流会更新清单。
+六个应用的安装包都直接引用上游 GitHub Release，并用 `sha256` 与 `size` 锁定；本仓库只保存清单、图标和说明。上游发布新版本后，定时工作流会更新清单和 README 里的版本号。
 
 `DouyinDL` 未提供开源许可证，默认保留所有权利；本源同样不复制它的图标或素材，图标使用自制的通用视频下载占位图。它依赖 `nodejs_v22`，分享链接下载还需要 NAS 安装 Chromium，服务端口为 8866。
 
@@ -165,6 +165,7 @@
 │  ├─ sync-fnos-manager.mjs    # 跟随 NAS 管家 Release 更新清单
 │  ├─ sync-qas.mjs             # 跟随 QAS 控制台 Release 更新清单
 │  ├─ sync-cloudflare-tunnel.mjs # 跟随 Cloudflare Tunnel Release 更新清单
+│  ├─ sync-readme.mjs          # 按清单最新版本更新 README 里的版本号
 │  └─ validate.mjs             # 按 V2 规则校验
 └─ .github/workflows/
    ├─ sync-apps.yml            # 每日检查六个上游的新版本
@@ -182,7 +183,7 @@
 - `sync-qas.mjs` 找到 `qas_<version>_x86.fpk`，从包内 `manifest` 读取 `appname`、`version`、`platform`、`display_name`、`desc`、`service_port`、`os_min_version`、`changelog`，并从 `config/privilege` 读取 `run_as`。
 - `sync-cloudflare-tunnel.mjs` 找到 `cloudflare-tunnel-<version>-x86.fpk`，从包内 `manifest` 读取 `appname`、`version`、`platform`、`display_name`、`desc`、`service_port`、`os_min_version`、`changelog`，并从 `config/privilege` 读取 `run_as`。
 
-六者都会读取 GitHub 提供的 `sha256` 摘要（缺失时下载文件自行计算），把新版本写入 `fnpack.json`，保留已有版本并按发布时间倒序排列。历史版本的校验值也会自动核对：上游在原 tag 重传资产时刷新 `size`/`sha256`，上游删除的版本则从清单移除，这段逻辑在 `scripts/lib/upstream.mjs` 里由各脚本共用。
+六者都会读取 GitHub 提供的 `sha256` 摘要（缺失时下载文件自行计算），把新版本写入 `fnpack.json`，保留已有版本并按发布时间倒序排列。历史版本的校验值也会自动核对：上游在原 tag 重传资产时刷新 `size`/`sha256`，上游删除的版本则从清单移除，这段逻辑在 `scripts/lib/upstream.mjs` 里由各脚本共用。同步完成后，`scripts/sync-readme.mjs` 会把根目录 README「收录应用」表格的版本列、各应用详情页的「当前版本」行和发布说明链接更新为清单里的最新版本；指向特定版本文档（`/blob/<tag>/…`、`/tree/<tag>/…`）的链接不自动改。手动运行 `node scripts/sync-readme.mjs --dry-run` 可预览改动。
 
 ```sh
 node scripts/sync-disklens.mjs
@@ -223,7 +224,7 @@ node scripts/sync-cloudflare-tunnel.mjs --force
 ## 新增应用
 
 1. 新建 `apps/<appname>/`，放入 `icon.png`（PNG/WebP，小于 500 KB）和可选的 `README.md`。
-2. 在 `fnpack.json` 的 `apps` 下增加条目，键必须与 FPK manifest 的 `appname` 完全一致。
+2. 在 `fnpack.json` 的 `apps` 下增加条目，键必须与 FPK manifest 的 `appname` 完全一致；并在根目录 README 的「收录应用」表格加一行（版本号之后由 `sync-readme.mjs` 跟随清单维护）。
 3. 至少写入一个版本；每个架构分支填写 `download_url`、`sha256`、`size`。
 4. 运行 `node scripts/validate.mjs`，再提交。
 

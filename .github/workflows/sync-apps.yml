@@ -121,14 +121,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/validate.mjs --remote
 
+      - name: Sync README versions
+        run: node scripts/sync-readme.mjs
+
       - name: Commit changes
         run: |
-          if git diff --quiet -- fnpack.json; then
-            echo "fnpack.json 无变化"
+          if git diff --quiet -- fnpack.json README.md apps; then
+            echo "fnpack.json 与 README 无变化"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add fnpack.json
+          git add fnpack.json README.md apps
           git commit -m "chore: sync app release metadata"
           git push

@@ -2,7 +2,7 @@
 
 > 上游项目：[Zyc009234/fnos-douyin-dl](https://github.com/Zyc009234/fnos-douyin-dl)
 >
-> 当前版本：`1.0.5`
+> 当前版本：`1.1.2`
 >
 > 许可证：上游未提供开源许可证，默认保留所有权利
 
@@ -39,7 +39,7 @@
 ## 上游资料
 
 - [项目主页与源码](https://github.com/Zyc009234/fnos-douyin-dl)
-- [1.0.5 发布说明](https://github.com/Zyc009234/fnos-douyin-dl/releases/tag/v1.0.5)
+- [1.1.2 发布说明](https://github.com/Zyc009234/fnos-douyin-dl/releases/tag/v1.1.2)
 - [问题反馈](https://github.com/Zyc009234/fnos-douyin-dl/issues)
 
 本页由源维护者整理。上游未提供 LICENSE，本源不复制其官方图标或素材；应用图标为本源使用的通用视频下载占位图。
