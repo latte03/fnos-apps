@@ -2,7 +2,7 @@
 
 > 上游项目：[kaf931/fnos-manager](https://github.com/kaf931/fnos-manager)
 >
-> 当前版本：`0.4.7`
+> 当前版本：`0.4.9`
 >
 > 许可证：上游未提供开源许可证，默认保留所有权利
 
@@ -44,6 +44,6 @@ SSH 连接、文件管理、AI 助手都能执行命令或读写文件，本应�
 ## 上游资料
 
 - [项目主页与源码](https://github.com/kaf931/fnos-manager)
-- [0.4.7 发布说明](https://github.com/kaf931/fnos-manager/releases/tag/v0.4.7)
+- [0.4.9 发布说明](https://github.com/kaf931/fnos-manager/releases/tag/v0.4.9)
 - [使用文档](https://github.com/kaf931/fnos-manager/tree/0.3.6/docs)
 - [问题反馈](https://github.com/kaf931/fnos-manager/issues)

@@ -18,7 +18,7 @@
 | 磁盘瞭望 DiskLens | `DiskLens` | x86 / arm | 0.3.3 | [JoySec123/DiskLens](https://github.com/JoySec123/DiskLens) |
 | 抖音下载 | `DouyinDL` | all | 1.1.3 | [Zyc009234/fnos-douyin-dl](https://github.com/Zyc009234/fnos-douyin-dl) |
 | RustFS | `rustfs-fnos` | all | 1.0.4-4 | [a10463981/rustfs-fnos](https://github.com/a10463981/rustfs-fnos) |
-| NAS 管家 | `deskicons` | x86 / arm | 0.4.7 | [kaf931/fnos-manager](https://github.com/kaf931/fnos-manager) |
+| NAS 管家 | `deskicons` | x86 / arm | 0.4.9 | [kaf931/fnos-manager](https://github.com/kaf931/fnos-manager) |
 | QAS 控制台（夸克自动转存） | `qas` | x86 | 0.3.8 | [latte03/quark-auto-save](https://github.com/latte03/quark-auto-save) |
 | Cloudflare Tunnel | `cloudflare-tunnel` | x86 | 2026.10.7-11 | [latte03/cloudflare-tunnel](https://github.com/latte03/cloudflare-tunnel) |
 | 飞牛字体服务 | `font-service` | x86 | 0.5.2 | [latte03/font-service](https://github.com/latte03/font-service) |

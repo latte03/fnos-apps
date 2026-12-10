@@ -163,11 +163,11 @@
       ],
       "icon_url": "./apps/deskicons/icon.png",
       "preview_urls": [
-        "https://raw.githubusercontent.com/kaf931/fnos-manager/v0.4.7/docs/images/readme/desktop-icons.png",
-        "https://raw.githubusercontent.com/kaf931/fnos-manager/v0.4.7/docs/images/readme/scheduled-tasks.png",
-        "https://raw.githubusercontent.com/kaf931/fnos-manager/v0.4.7/docs/images/readme/terminal-file-manager.png",
-        "https://raw.githubusercontent.com/kaf931/fnos-manager/v0.4.7/docs/images/readme/storage-management.png",
-        "https://raw.githubusercontent.com/kaf931/fnos-manager/v0.4.7/docs/images/readme/wake-on-lan.png"
+        "https://raw.githubusercontent.com/kaf931/fnos-manager/v0.4.9/docs/images/readme/desktop-icons.png",
+        "https://raw.githubusercontent.com/kaf931/fnos-manager/v0.4.9/docs/images/readme/scheduled-tasks.png",
+        "https://raw.githubusercontent.com/kaf931/fnos-manager/v0.4.9/docs/images/readme/terminal-file-manager.png",
+        "https://raw.githubusercontent.com/kaf931/fnos-manager/v0.4.9/docs/images/readme/storage-management.png",
+        "https://raw.githubusercontent.com/kaf931/fnos-manager/v0.4.9/docs/images/readme/wake-on-lan.png"
       ],
       "readme_url": "./apps/deskicons/README.md",
       "bug_report_url": "https://github.com/kaf931/fnos-manager/issues",
@@ -180,6 +180,23 @@
       "is_docker": false,
       "service_port": "",
       "releases": {
+        "0.4.9": {
+          "changelog": "### 更新日志\n\n* **远程连接增强**：新增代理功能，现已支持 **SOCKS5**、**HTTP CONNECT** 与 **HTTPS CONNECT** 协议。\n* **桌面图标功能调整**：\n  * 因官方策略变更，现已不再支持自动安装，请手动下载安装包后前往「应用中心」进行安装。\n  * 新增「打开」功能，支持在新标签页中中继展示。\n\n---\n\n### 交流与新品预告\n\n* **问题反馈**：如在使用过程中遇到任何 Bug，欢迎随时在**论坛**、**GitHub** 或**应用评价**区留言，看到后会第一时间回复。\n* **新品抢先体验**：全新去中心化即时聊天应用 **「飞笺」** 预计将于下周正式上架飞牛应用中心。等不及的小伙伴可前往 [GitHub Releases](https://github.com/kaf931/fnos-feijian/releases) 提前下载体验！\n\n---\n\n### 特别鸣谢\n\n衷心感谢 **@酒肆**、**@淡泊不惑** 的打赏支持，你们的鼓励是持续更新的最大动力！",
+          "updated_at": "2026-12-10T12:38:30Z",
+          "os_min_version": "1.2.0800",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/kaf931/fnos-manager/releases/download/v0.4.9/NAS.-0.4.9-x86_64.fpk",
+              "sha256": "9516e4aece9f07e8d8a275b9dfeb643bfa750264634c0a81bd6548182b239a84",
+              "size": 103001746
+            },
+            "arm": {
+              "download_url": "https://github.com/kaf931/fnos-manager/releases/download/v0.4.9/NAS.-0.4.9-arm64.fpk",
+              "sha256": "d2e33d6fe5e0dcc0465b13cc15902697c053ff2fa5305f9485172033eaf2e3e9",
+              "size": 97413425
+            }
+          }
+        },
         "0.4.7": {
           "changelog": "修复备份的已知问题",
           "updated_at": "2026-11-27T02:21:43Z",
